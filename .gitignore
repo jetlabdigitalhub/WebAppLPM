@@ -1,0 +1,9 @@
+node_modules/
+frontend/dist/
+.venv/
+.env
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+uploads/*
+documents/*

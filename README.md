@@ -17,11 +17,14 @@ A lightweight full-stack application for curriculum import, RPS drafting, OBE va
    .venv\Scripts\python.exe -m pip install openpyxl python-docx pytest
    ```
 3. Copy `.env.example` to `.env` and configure optional LLM variables.
-4. Start API: `npm run dev`
-5. Start frontend: `cd frontend; npm run dev`
+4. Start both API and frontend together from the project root: `npm run dev`
 
 Frontend development server: `http://localhost:5173`
 API: `http://localhost:3001/api`
+
+The dev command stays active while both servers are running. Press `Ctrl+C` to stop both; Vite prints the frontend URL when ready.
+
+For production, run `npm run build` and then `npm start`. The API server serves the built frontend at `http://localhost:3001`.
 
 ## Main API endpoints
 

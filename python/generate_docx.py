@@ -58,8 +58,8 @@ cpls=data.get('cpls',[])
 add_table(['Kode CPL','Rumusan CPL'],[[x.get('code',''),x.get('formulation','')] for x in cpls] or [['[BELUM DIISI]','[BELUM DIISI]']],[3,13])
 add_heading('CPMK dan Sub-CPMK',2)
 cpms=data.get('cpmk',[]);subs=data.get('subCpmk',[])
-add_table(['Kode','CPMK','CPL','Bobot'],[[x.get('id',''),x.get('text','[BELUM DIISI]'),', '.join(x.get('cpls',[])) if isinstance(x.get('cpls'),list) else x.get('cpls',''),x.get('weight','') ] for x in cpms],[2,8,3,2])
-add_table(['Kode','Sub-CPMK','Induk CPMK','Bobot'],[[x.get('id',''),x.get('text','[BELUM DIISI]'),x.get('parentId',''),x.get('weight','') ] for x in subs],[2,9,3,2])
+add_table(['Kode','CPMK','CPL','Bobot (%)'],[[x.get('id',''),x.get('text','[BELUM DIISI]'),', '.join(x.get('cpls',[])) if isinstance(x.get('cpls'),list) else x.get('cpls',''),x.get('weight','') ] for x in cpms],[2,8,3,2])
+add_table(['Kode','Sub-CPMK','Induk CPMK','Bobot (%)'],[[x.get('id',''),x.get('text','[BELUM DIISI]'),x.get('parentId',''),x.get('weight','') ] for x in subs],[2,9,3,2])
 
 add_heading('B. Deskripsi Mata Kuliah dan Bahan Kajian',1)
 doc.add_paragraph(data.get('description','[BELUM DIISI]'))
@@ -71,7 +71,7 @@ add_heading('C. Nilai Keislaman dan Moderasi Beragama',1)
 doc.add_paragraph(data.get('islamicValues','Komitmen kebangsaan, toleransi, anti kekerasan, dan penerimaan terhadap tradisi akan diintegrasikan secara relevan.'))
 
 add_heading('D. Rencana Pembelajaran Mingguan',1)
-headers=['Minggu','Capaian / Materi','Indikator','Metode & Aktivitas','Penilaian','Bobot']
+headers=['Minggu','Capaian / Materi','Indikator','Metode & Aktivitas','Penilaian','Bobot (%)']
 weekly=data.get('weekly',[])
 weekly_map={int(w.get('week',0)):w for w in weekly if w.get('week')}
 rows=[]
@@ -85,7 +85,7 @@ add_table(headers,rows,[2,5,4,5,4,2])
 
 add_heading('E. Tabel 2: Rencana Penilaian',1)
 assessments=data.get('assessments',[])
-add_table(['Komponen','Bobot','Alokasi CPMK'],[[x.get('name','[BELUM DIISI]'),x.get('weight',''),x.get('cpmk','')] for x in assessments],[5,3,8])
+add_table(['Komponen','Bobot (%)','Alokasi CPMK'],[[x.get('name','[BELUM DIISI]'),x.get('weight',''),x.get('cpmk','')] for x in assessments],[5,3,8])
 
 add_heading('F. Karakteristik Pembelajaran dan Rujukan',1)
 add_table(['Aspek','Informasi'],[

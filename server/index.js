@@ -140,13 +140,47 @@ function python(command,args,res){
 app.post('/api/curriculum/analyze',upload.single('file'),(req,res)=>{if(!req.file)return res.status(400).json({error:'Berkas Excel wajib'}); const ext=path.extname(req.file.originalname).toLowerCase()||'.xlsx'; const workbookPath=req.file.path+ext; fs.copyFileSync(req.file.path,workbookPath); python('import_curriculum',[workbookPath,req.file.originalname],(body)=>{fs.unlink(workbookPath,()=>{});res.status(body.error?500:200).json(body);});});
 app.post('/api/rps/:id/export',(req,res)=>{
   const r=db.prepare(`SELECT r.*, c.name course_name,c.code course_code,c.sks,c.semester,c.classification,sp.name study_program_name,sp.degree,cv.version_name FROM rps_documents r JOIN courses c ON c.id=r.course_id JOIN study_programs sp ON sp.id=r.study_program_id JOIN curriculum_versions cv ON cv.id=r.curriculum_version_id WHERE r.id=?`).get(req.params.id); if(!r)return res.status(404).json({error:'RPS tidak ditemukan'});
+  const filenameSegment=value=>String(value||'Dokumen').normalize('NFKC').replace(/[<>:"/\\|?*\u0000-\u001f]/g,'-').replace(/\s+/g,'-').replace(/-+/g,'-').replace(/^[.-]+|[.-]+$/g,'')||'Dokumen';
+  const exportType=req.body.type==='final'?'final':'draft';
+  const downloadName=`${filenameSegment(r.study_program_name)}-${filenameSegment(r.course_name)}-[User].docx`;
   const payload={...JSON.parse(r.payload||'{}'), identity:{title:r.title,courseName:r.course_name,courseCode:r.course_code,sks:r.sks,semester:r.semester,classification:r.classification,studyProgram:r.study_program_name,degree:r.degree,version:r.version_name}};
-  const validation=validatePayload(payload); if(req.body.type==='final'&&validation.some(x=>x.severity==='error'))return res.status(422).json({error:'RPS tidak valid untuk ekspor final',validation});
-  const temp=path.join(__dirname,'..','documents',`rps-${r.id}-${Date.now()}.json`); fs.writeFileSync(temp,JSON.stringify(payload));
-  const out=path.join(__dirname,'..','documents',`RPS-${r.id}-${req.body.type==='final'?'final':'draft'}-${Date.now()}.docx`);
+  const validation=validatePayload(payload); if(exportType==='final'&&validation.some(x=>x.severity==='error'))return res.status(422).json({error:'RPS tidak valid untuk ekspor final',validation});
+  const documentsDir=path.join(__dirname,'..','documents');
+  const exportId=`${r.id}-${Date.now()}`;
+  const temp=path.join(documentsDir,`rps-${exportId}.json`);
+  const out=path.join(documentsDir,`RPS-${exportId}-${exportType}.docx`);
   const exe=path.join(__dirname,'..','.venv','Scripts','python.exe');
-  const proc=spawn(exe,[path.join(__dirname,'..','python','generate_docx.py'),temp,out,req.body.type==='final'?'final':'draft']);
-  proc.on('close',code=>{fs.unlink(temp,()=>{}); if(code!==0)return res.status(500).json({error:'Pembuatan DOCX gagal'}); res.download(out,()=>{fs.unlink(out,()=>{});});});
+  try {
+    fs.mkdirSync(documentsDir,{recursive:true});
+    fs.writeFileSync(temp,JSON.stringify(payload));
+  } catch(error) {
+    return res.status(500).json({error:'Data ekspor DOCX gagal disiapkan',details:error.message});
+  }
+  const proc=spawn(exe,[path.join(__dirname,'..','python','generate_docx.py'),temp,out,exportType],{cwd:path.join(__dirname,'..')});
+  let stderr='';
+  let settled=false;
+  const cleanup=()=>{fs.unlink(temp,()=>{});fs.unlink(out,()=>{});};
+  proc.stderr.on('data',chunk=>{stderr+=chunk.toString()});
+  proc.once('error',error=>{
+    if(settled)return;
+    settled=true;
+    cleanup();
+    if(!res.headersSent)res.status(500).json({error:'Layanan Python untuk membuat DOCX gagal dijalankan',details:error.message});
+  });
+  proc.once('close',code=>{
+    if(settled)return;
+    settled=true;
+    fs.unlink(temp,()=>{});
+    if(code!==0)return cleanupAndRespond({error:'Pembuatan DOCX gagal',details:stderr.trim()||`Proses Python keluar dengan kode ${code}`});
+    res.download(out,downloadName,error=>{
+      fs.unlink(out,()=>{});
+      if(error){
+        if(!res.headersSent)res.status(500).json({error:'DOCX berhasil dibuat tetapi gagal dikirim',details:error.message});
+        else res.destroy(error);
+      }
+    });
+  });
+  function cleanupAndRespond(body){cleanup();if(!res.headersSent)res.status(500).json(body);}
 });
 
 app.use('/api',(_,res)=>res.status(404).json({error:'Endpoint tidak ditemukan'}));

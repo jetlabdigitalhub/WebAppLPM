@@ -37,6 +37,11 @@
   border-color: #176a4c;
 }
 
+.editor-actions .editor-save.is-saved {
+  background: #26734d;
+  border-color: #26734d;
+}
+
 .editor-actions .editor-download {
   color: white;
   background: #345b8c;
@@ -117,6 +122,7 @@
 .editor-table {
   width: 100%;
   min-width: 760px;
+  table-layout: fixed;
   border-collapse: collapse;
 }
 
@@ -128,18 +134,23 @@
 }
 
 .editor-table th {
-  background: #edf4f0;
+  background: #f4f6f5;
   text-align: left;
   white-space: nowrap;
+  font-weight: 400;
 }
 
-.editor-table th:first-child,
-.editor-table td:first-child {
-  width: 1%;
+.editor-table th:last-child,
+.editor-table td:last-child {
+  width: 38px;
 }
 
 .editor-table td > input,
 .editor-table td > textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
   min-height: 38px;
 }
 

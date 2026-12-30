@@ -75,15 +75,34 @@ app.post('/api/rps',(req,res)=>{
   res.status(201).json(db.prepare('SELECT * FROM rps_documents WHERE id=?').get(r.lastInsertRowid));
 });
 app.get('/api/rps/:id',(req,res)=>{
-  const r=db.prepare(`SELECT r.*, c.name course_name,c.code course_code,c.sks,c.semester,c.classification FROM rps_documents r JOIN courses c ON c.id=r.course_id WHERE r.id=?`).get(req.params.id);
+  const r=db.prepare(`SELECT r.*, c.name course_name,c.code course_code,c.sks,c.semester,c.classification,sp.name study_program_name,sp.degree,cv.version_name FROM rps_documents r JOIN courses c ON c.id=r.course_id JOIN study_programs sp ON sp.id=r.study_program_id JOIN curriculum_versions cv ON cv.id=r.curriculum_version_id WHERE r.id=?`).get(req.params.id);
   if(!r) return res.status(404).json({error:'RPS tidak ditemukan'});
   r.payload=JSON.parse(r.payload||'{}'); r.validation=JSON.parse(r.validation||'{}');
   res.json(r);
 });
 app.put('/api/rps/:id',(req,res)=>{
   const {title,status,payload}=req.body;
-  db.prepare(`UPDATE rps_documents SET title=COALESCE(?,title),status=COALESCE(?,status),payload=?,updated_at=CURRENT_TIMESTAMP WHERE id=?`).run(title||null,status||null,JSON.stringify(payload||{}),req.params.id);
+  if(!payload||typeof payload!=='object'||Array.isArray(payload)) return res.status(400).json({error:'Konten RPS wajib berupa objek'});
+  const saveRps=db.transaction(()=>{
+    const result=db.prepare(`UPDATE rps_documents SET title=COALESCE(?,title),status=COALESCE(?,status),payload=?,validation='{}',updated_at=CURRENT_TIMESTAMP WHERE id=?`)
+      .run(title??null,status??null,JSON.stringify(payload),req.params.id);
+    if(!result.changes) return false;
+    db.prepare('DELETE FROM validation_results WHERE rps_id=?').run(req.params.id);
+    return true;
+  });
+  if(!saveRps()) return res.status(404).json({error:'RPS tidak ditemukan'});
   res.json(db.prepare('SELECT * FROM rps_documents WHERE id=?').get(req.params.id));
+});
+app.delete('/api/rps/:id',(req,res)=>{
+  const removeRps=db.transaction(()=>{
+    const exists=db.prepare('SELECT 1 FROM rps_documents WHERE id=?').get(req.params.id);
+    if(!exists) return false;
+    db.prepare('DELETE FROM validation_results WHERE rps_id=?').run(req.params.id);
+    db.prepare('DELETE FROM rps_documents WHERE id=?').run(req.params.id);
+    return true;
+  });
+  if(!removeRps()) return res.status(404).json({error:'RPS tidak ditemukan'});
+  res.status(204).end();
 });
 
 function validatePayload(p){

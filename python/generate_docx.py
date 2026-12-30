@@ -45,6 +45,7 @@ if export_type=='draft':
     b=doc.add_paragraph('DRAF — BELUM DIVERIFIKASI');b.alignment=WD_ALIGN_PARAGRAPH.CENTER;b.runs[0].bold=True
 
 add_table(['Identitas','Informasi'],[
+ ['Judul Dokumen',identity.get('title','RPS')],
  ['Program Studi',identity.get('studyProgram','[BELUM DIISI]')],['Jenjang',identity.get('degree','[BELUM DIISI]')],
  ['Mata Kuliah',identity.get('courseName','[BELUM DIISI]')],['Kode MK',identity.get('courseCode','[BELUM DIISI]')],
  ['Klasifikasi / SKS / Semester',f"{identity.get('classification','[BELUM DIISI]')} / {identity.get('sks','[BELUM DIISI]')} / {identity.get('semester','[BELUM DIISI]')}"],
@@ -76,8 +77,8 @@ weekly_map={int(w.get('week',0)):w for w in weekly if w.get('week')}
 rows=[]
 for i in range(1,17):
     w=weekly_map.get(i,{})
-    if i==8: topic='UJIAN TENGAH SEMESTER (UTS)'
-    elif i==16: topic='UJIAN AKHIR SEMESTER (UAS)'
+    if i==8: topic=w.get('topic') or 'UJIAN TENGAH SEMESTER (UTS)'
+    elif i==16: topic=w.get('topic') or 'UJIAN AKHIR SEMESTER (UAS)'
     else: topic=w.get('topic','[BELUM DIISI]')
     rows.append([i,topic,w.get('indicator','[BELUM DIISI]'),w.get('activity','[BELUM DIISI]'),w.get('assessment','[BELUM DIISI]'),w.get('weight','')])
 add_table(headers,rows,[2,5,4,5,4,2])
@@ -94,15 +95,27 @@ add_table(['Aspek','Informasi'],[
 ],[5,11])
 
 add_heading('Lampiran A: Rubrik Penilaian',1)
-add_table(['Aspek','Sangat Baik','Baik','Cukup','Kurang'],[['[BELUM DIISI]','[BELUM DIISI]','[BELUM DIISI]','[BELUM DIISI]','[BELUM DIISI]']],[4,3,3,3,3])
+rubric=data.get('rubric',[])
+add_table(
+    ['Aspek','Sangat Baik','Baik','Cukup','Kurang'],
+    [[x.get('aspect','[BELUM DIISI]'),x.get('excellent','[BELUM DIISI]'),x.get('good','[BELUM DIISI]'),x.get('adequate','[BELUM DIISI]'),x.get('poor','[BELUM DIISI]')] for x in rubric]
+    or [['[BELUM DIISI]','[BELUM DIISI]','[BELUM DIISI]','[BELUM DIISI]','[BELUM DIISI]']],
+    [4,3,3,3,3],
+)
 
 add_heading('Lampiran C: Evaluasi Ketercapaian CPMK dan Tindak Lanjut',1)
-add_table(['CPMK','Target','Capaian','Tindak Lanjut'],[[x.get('id',''),x.get('target',''),'', ''] for x in cpms],[3,4,4,5])
+add_table(['CPMK','Target','Capaian','Tindak Lanjut'],[[x.get('id',''),x.get('target',''),x.get('achievement',''),x.get('followUp','')] for x in cpms] or [['[BELUM DIISI]','','','']],[3,4,4,5])
 
 add_heading('Konversi Nilai',1)
-add_table(['Nilai','Rentang S1','Rentang S2','Rentang S3'],[['A','≥ 80','≥ 85','≥ 85'],['B','70–79','75–84','75–84'],['C','60–69','65–74','65–74'],['D','50–59','55–64','55–64'],['E','< 50','< 55','< 55']],[3,4,4,4])
+grade_conversions=data.get('gradeConversions',[])
+add_table(
+    ['Nilai','Rentang S1','Rentang S2','Rentang S3'],
+    [[x.get('grade',''),x.get('s1',''),x.get('s2',''),x.get('s3','')] for x in grade_conversions]
+    or [['A','≥ 80','≥ 85','≥ 85'],['B','70–79','75–84','75–84'],['C','60–69','65–74','65–74'],['D','50–59','55–64','55–64'],['E','< 50','< 55','< 55']],
+    [3,4,4,4],
+)
 
-doc.add_paragraph('Penggunaan kecerdasan buatan dalam tugas mahasiswa wajib dijelaskan secara transparan, mematuhi integritas akademik, dan tidak menggantikan proses berpikir serta tanggung jawab akademik mahasiswa.')
+doc.add_paragraph(data.get('integrityStatement','Penggunaan kecerdasan buatan dalam tugas mahasiswa wajib dijelaskan secara transparan, mematuhi integritas akademik, dan tidak menggantikan proses berpikir serta tanggung jawab akademik mahasiswa.'))
 
 # Keep draft guidance visible only in draft documents.
 if export_type=='draft':

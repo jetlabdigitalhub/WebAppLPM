@@ -30,9 +30,11 @@ For production, run `npm run build` and then `npm start`. The API server serves 
 
 - `GET /api/study-programs`, `GET /api/curricula`, `GET /api/courses`
 - `POST /api/curriculum/analyze` for workbook structure analysis
-- `POST /api/rps` and `PUT /api/rps/:id` for RPS drafts
+- `POST /api/rps`, `PUT /api/rps/:id`, and `DELETE /api/rps/:id` for RPS drafts
 - `POST /api/rps/:id/validate` for OBE validation
 - `POST /api/rps/:id/export` with `{ "type": "draft" }` or `{ "type": "final" }`
+
+In **Dokumen Saya**, users can check completeness, edit RPS sections A–F and appendices, save changes, download the saved DOCX, or delete an RPS document.
 
 ## Verification
 

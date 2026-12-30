@@ -7,3 +7,5 @@ frontend/dist/
 *.sqlite-wal
 uploads/*
 documents/*
+__pycache__/
+*.py[cod]

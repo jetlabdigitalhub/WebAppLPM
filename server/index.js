@@ -7,6 +7,7 @@ const fs = require('fs');
 const crypto = require('crypto');
 const { spawn } = require('child_process');
 const db = require('./database');
+require('./seedCurriculum');
 
 const app = express();
 app.use(cors());
@@ -16,25 +17,26 @@ const uploadsDir = path.join(__dirname,'..','uploads');
 fs.mkdirSync(uploadsDir,{recursive:true});
 const upload = multer({dest:uploadsDir,limits:{fileSize:50*1024*1024}});
 
-const seed = db.prepare('SELECT COUNT(*) c FROM faculties').get();
-if (!seed.c) {
-  const f = db.prepare('INSERT INTO faculties(name) VALUES (?)').run('Fakultas Tarbiyah dan Ilmu Keguruan');
-  const sp = db.prepare('INSERT INTO study_programs(faculty_id,name,degree) VALUES (?,?,?)');
-  const s1 = sp.run(f.lastInsertRowid,'Pendidikan Agama Islam','S1').lastInsertRowid;
-  const cv = db.prepare('INSERT INTO curriculum_versions(study_program_id,version_name,active) VALUES (?,?,1)').run(s1,'Kurikulum 2024').lastInsertRowid;
-  db.prepare('INSERT INTO courses(study_program_id,curriculum_version_id,name,code,sks,semester,classification,description) VALUES (?,?,?,?,?,?,?,?)').run(s1,cv,'Metodologi Penelitian','PAI101',3,5,'MKPS','[Belum tersedia]—lengkapi dari kurikulum resmi');
-}
-
 app.get('/api/health',(_,res)=>res.json({ok:true}));
 app.get('/api/faculties',(req,res)=>res.json(db.prepare('SELECT * FROM faculties ORDER BY name').all()));
-app.get('/api/study-programs',(req,res)=>res.json(db.prepare(`SELECT sp.*, f.name faculty_name FROM study_programs sp LEFT JOIN faculties f ON f.id=sp.faculty_id WHERE sp.active=1 ORDER BY sp.name`).all()));
+app.get('/api/study-programs',(req,res)=>{
+  const {facultyId}=req.query;
+  const programs=facultyId
+    ? db.prepare(`SELECT sp.*, f.name faculty_name FROM study_programs sp JOIN faculties f ON f.id=sp.faculty_id WHERE sp.active=1 AND sp.faculty_id=? ORDER BY sp.name`).all(facultyId)
+    : db.prepare(`SELECT sp.*, f.name faculty_name FROM study_programs sp JOIN faculties f ON f.id=sp.faculty_id WHERE sp.active=1 ORDER BY f.name,sp.name`).all();
+  res.json(programs);
+});
 app.get('/api/curricula',(req,res)=>{
-  const rows=db.prepare(`SELECT cv.*, sp.name study_program_name, sp.degree FROM curriculum_versions cv JOIN study_programs sp ON sp.id=cv.study_program_id ORDER BY sp.name,cv.created_at DESC`).all();
+  const rows=req.query.studyProgramId
+    ? db.prepare(`SELECT cv.*, sp.name study_program_name, sp.degree FROM curriculum_versions cv JOIN study_programs sp ON sp.id=cv.study_program_id WHERE cv.study_program_id=? ORDER BY cv.active DESC,cv.created_at DESC`).all(req.query.studyProgramId)
+    : db.prepare(`SELECT cv.*, sp.name study_program_name, sp.degree FROM curriculum_versions cv JOIN study_programs sp ON sp.id=cv.study_program_id ORDER BY sp.name,cv.active DESC,cv.created_at DESC`).all();
   res.json(rows);
 });
 app.get('/api/courses',(req,res)=>{
   const {studyProgramId,curriculumVersionId}=req.query;
   if(!studyProgramId||!curriculumVersionId) return res.status(400).json({error:'studyProgramId dan curriculumVersionId wajib'});
+  const validCurriculum=db.prepare('SELECT 1 FROM curriculum_versions WHERE id=? AND study_program_id=?').get(curriculumVersionId,studyProgramId);
+  if(!validCurriculum) return res.status(400).json({error:'Versi kurikulum tidak terhubung dengan program studi yang dipilih'});
   res.json(db.prepare('SELECT * FROM courses WHERE study_program_id=? AND curriculum_version_id=? ORDER BY semester,name').all(studyProgramId,curriculumVersionId));
 });
 app.get('/api/courses/:id',(req,res)=>{
@@ -67,6 +69,8 @@ app.get('/api/rps',(req,res)=>res.json(db.prepare(`SELECT r.*, c.name course_nam
 app.post('/api/rps',(req,res)=>{
   const {studyProgramId,curriculumVersionId,courseId,title,mode='manual',payload={}}=req.body;
   if(!studyProgramId||!curriculumVersionId||!courseId) return res.status(400).json({error:'Program studi, kurikulum, dan mata kuliah wajib'});
+  const courseExists=db.prepare('SELECT 1 FROM courses WHERE id=? AND study_program_id=? AND curriculum_version_id=?').get(courseId,studyProgramId,curriculumVersionId);
+  if(!courseExists) return res.status(400).json({error:'Mata kuliah tidak sesuai dengan program studi dan kurikulum yang dipilih'});
   const r=db.prepare(`INSERT INTO rps_documents(study_program_id,curriculum_version_id,course_id,title,mode,payload) VALUES (?,?,?,?,?,?)`).run(studyProgramId,curriculumVersionId,courseId,title||'RPS Baru',mode,JSON.stringify(payload));
   res.status(201).json(db.prepare('SELECT * FROM rps_documents WHERE id=?').get(r.lastInsertRowid));
 });

@@ -1,0 +1,62 @@
+2026-12-30 14:29:16,375 | INFO | Starting archive analysis: data.zip
+2026-12-30 14:29:16,383 | INFO | Processing workbook 1/29: Revisi #1_TBIN.xlsx
+2026-12-30 14:29:26,376 | INFO | Completed Revisi #1_TBIN.xlsx: 16 worksheet(s)
+2026-12-30 14:29:26,376 | INFO | Processing workbook 2/29: Revisi #1_TMM.xlsx
+2026-12-30 14:29:28,983 | INFO | Completed Revisi #1_TMM.xlsx: 16 worksheet(s)
+2026-12-30 14:29:28,983 | INFO | Processing workbook 3/29: REVISI DRAFT KURIKULUM BPI.xlsx
+2026-12-30 14:29:36,139 | INFO | Completed REVISI DRAFT KURIKULUM BPI.xlsx: 17 worksheet(s)
+2026-12-30 14:29:36,140 | INFO | Processing workbook 4/29: Revisi Kurikulum PS.xlsx
+2026-12-30 14:29:42,362 | INFO | Completed Revisi Kurikulum PS.xlsx: 16 worksheet(s)
+2026-12-30 14:29:42,363 | INFO | Processing workbook 5/29: Revisi#1_ IAT.xlsx
+2026-12-30 14:29:45,276 | INFO | Completed Revisi#1_ IAT.xlsx: 18 worksheet(s)
+2026-12-30 14:29:45,276 | INFO | Processing workbook 6/29: Revisi#1_IPII.xlsx
+2026-12-30 14:29:48,774 | INFO | Completed Revisi#1_IPII.xlsx: 12 worksheet(s)
+2026-12-30 14:29:48,774 | INFO | Processing workbook 7/29: REVISI#1_PAI.xlsx
+2026-12-30 14:29:51,064 | INFO | Completed REVISI#1_PAI.xlsx: 16 worksheet(s)
+2026-12-30 14:29:51,064 | INFO | Processing workbook 8/29: REVISI#1_PGMI S1.xlsx
+2026-12-30 14:29:56,515 | INFO | Completed REVISI#1_PGMI S1.xlsx: 22 worksheet(s)
+2026-12-30 14:29:56,515 | INFO | Processing workbook 9/29: revisi#1_PIAUD.xlsx
+2026-12-30 14:30:02,959 | INFO | Completed revisi#1_PIAUD.xlsx: 16 worksheet(s)
+2026-12-30 14:30:02,960 | INFO | Processing workbook 10/29: Revisi#1_TBIng S2 UPDATED 03 NOVEMBER 2026.xlsx
+2026-12-30 14:30:38,352 | INFO | Completed Revisi#1_TBIng S2 UPDATED 03 NOVEMBER 2026.xlsx: 16 worksheet(s)
+2026-12-30 14:30:38,352 | INFO | Processing workbook 11/29: Revisi#1_TBIng.xlsx
+2026-12-30 14:30:40,695 | INFO | Completed Revisi#1_TBIng.xlsx: 16 worksheet(s)
+2026-12-30 14:30:40,695 | INFO | Processing workbook 12/29: Worksheet Kurikulum BKPI REVISI.xlsx
+2026-12-30 14:30:46,797 | INFO | Completed Worksheet Kurikulum BKPI REVISI.xlsx: 16 worksheet(s)
+2026-12-30 14:30:46,798 | INFO | Processing workbook 13/29: Worksheet Kurikulum BKPI.xlsx
+2026-12-30 14:30:48,874 | INFO | Completed Worksheet Kurikulum BKPI.xlsx: 17 worksheet(s)
+2026-12-30 14:30:48,875 | INFO | Processing workbook 14/29: Worksheet Kurikulum HKI S2.xlsx
+2026-12-30 14:30:54,896 | INFO | Completed Worksheet Kurikulum HKI S2.xlsx: 16 worksheet(s)
+2026-12-30 14:30:54,896 | INFO | Processing workbook 15/29: Worksheet Kurikulum HTN ok.xlsx
+2026-12-30 14:31:00,856 | INFO | Completed Worksheet Kurikulum HTN ok.xlsx: 17 worksheet(s)
+2026-12-30 14:31:00,856 | INFO | Processing workbook 16/29: Worksheet Kurikulum MPI S2.xlsx
+2026-12-30 14:31:06,724 | INFO | Completed Worksheet Kurikulum MPI S2.xlsx: 16 worksheet(s)
+2026-12-30 14:31:06,724 | INFO | Processing workbook 17/29: Worksheet Kurikulum PPG (5).xlsx
+2026-12-30 14:31:08,371 | INFO | Completed Worksheet Kurikulum PPG (5).xlsx: 16 worksheet(s)
+2026-12-30 14:31:08,372 | INFO | Processing workbook 18/29: Worksheet Kurikulum. draft HKI S1 xlsx.xlsx
+2026-12-30 14:31:10,749 | INFO | Completed Worksheet Kurikulum. draft HKI S1 xlsx.xlsx: 16 worksheet(s)
+2026-12-30 14:31:10,749 | INFO | Processing workbook 19/29: Worksheet Kurikulum. Prodi PAI S2xlsx.xlsx
+2026-12-30 14:31:16,717 | INFO | Completed Worksheet Kurikulum. Prodi PAI S2xlsx.xlsx: 16 worksheet(s)
+2026-12-30 14:31:16,717 | INFO | Processing workbook 20/29: Draft #1 Worksheet Kurikulum_Prodi Ekonomi Syariah.xls
+2026-12-30 14:31:18,358 | INFO | Completed Draft #1 Worksheet Kurikulum_Prodi Ekonomi Syariah.xls: 16 worksheet(s)
+2026-12-30 14:31:18,358 | INFO | Processing workbook 21/29: Draft Revisi #1 Kurikulum MPI S3.xlsx
+2026-12-30 14:31:23,697 | INFO | Completed Draft Revisi #1 Kurikulum MPI S3.xlsx: 16 worksheet(s)
+2026-12-30 14:31:23,697 | INFO | Processing workbook 22/29: Draft Revisi#1 Kurikulum PGMI S2.xlsx
+2026-12-30 14:31:30,447 | INFO | Completed Draft Revisi#1 Kurikulum PGMI S2.xlsx: 16 worksheet(s)
+2026-12-30 14:31:30,447 | INFO | Processing workbook 23/29: KPI Worksheet Kurikulum.xlsx
+2026-12-30 14:31:36,394 | INFO | Completed KPI Worksheet Kurikulum.xlsx: 16 worksheet(s)
+2026-12-30 14:31:36,395 | INFO | Processing workbook 24/29: Kurikulum Prodi S2 ES IAIN Curup Monev 2026.xlsx
+2026-12-30 14:31:42,054 | INFO | Completed Kurikulum Prodi S2 ES IAIN Curup Monev 2026.xlsx: 17 worksheet(s)
+2026-12-30 14:31:42,054 | INFO | Processing workbook 25/29: PRODI HESrevisi 1 # Worksheet Kurikulum.xlsx
+2026-12-30 14:31:48,143 | INFO | Completed PRODI HESrevisi 1 # Worksheet Kurikulum.xlsx: 16 worksheet(s)
+2026-12-30 14:31:48,143 | INFO | Processing workbook 26/29: REVISI #1 _ PBA S1.xlsx
+2026-12-30 14:31:51,392 | INFO | Completed REVISI #1 _ PBA S1.xlsx: 16 worksheet(s)
+2026-12-30 14:31:51,392 | INFO | Processing workbook 27/29: Revisi #1 MPI S1.xlsx
+2026-12-30 14:31:53,957 | INFO | Completed Revisi #1 MPI S1.xlsx: 18 worksheet(s)
+2026-12-30 14:31:53,957 | INFO | Processing workbook 28/29: Revisi #1_Akuntansi Syariah.xlsx
+2026-12-30 14:31:58,551 | INFO | Completed Revisi #1_Akuntansi Syariah.xlsx: 15 worksheet(s)
+2026-12-30 14:31:58,551 | INFO | Processing workbook 29/29: Revisi #1_S2 PBA.xlsx
+2026-12-30 14:32:03,243 | INFO | Completed Revisi #1_S2 PBA.xlsx: 16 worksheet(s)
+2026-12-30 14:32:06,577 | INFO | Analysis complete: 29/29 workbook(s), 473 worksheet(s).
+2026-12-30 14:32:06,577 | INFO | Wrote machine-readable analysis: analysis_output\analysis.json
+2026-12-30 14:32:06,577 | INFO | Wrote Excel report: analysis_output\analysis_report.xlsx

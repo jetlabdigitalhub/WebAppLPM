@@ -14,7 +14,7 @@ A lightweight full-stack application for curriculum import, RPS drafting, OBE va
 2. Create and configure the Python environment:
    ```powershell
    python -m venv .venv
-   .venv\Scripts\python.exe -m pip install openpyxl python-docx pytest
+   .venv\Scripts\python.exe -m pip install openpyxl python-docx xlrd pytest
    ```
 3. Copy `.env.example` to `.env` and configure optional LLM variables.
 4. Start both API and frontend together from the project root: `npm run dev`
@@ -40,3 +40,15 @@ For production, run `npm run build` and then `npm start`. The API server serves 
 - `cd frontend; npm run build`
 
 Keep API keys in `.env`; never expose LLM credentials in frontend code.
+
+## Curriculum data
+
+`curriculum_data/programs.json` is the faculty and study-program catalog. The original 29-workbook archive is stored at `curriculum_data/source_workbooks.zip`; `academic_catalog.json` contains extracted course rows and source worksheet/row references used to seed SQLite on startup.
+
+To rebuild the extracted course catalog after replacing the source archive, run:
+
+```powershell
+.venv\Scripts\python.exe python\build_curriculum_catalog.py
+```
+
+Workbook assignments and version activation are maintained in `python/build_curriculum_catalog.py`. The supplied archive has no workbook for Ilmu Falak S1, BKPI S2, or PAI S3; those programs therefore show no course choices until their curriculum sources are added.

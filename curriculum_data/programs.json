@@ -1,0 +1,60 @@
+{
+  "faculties": [
+    {
+      "name": "Fakultas Tarbiyah",
+      "programs": [
+        { "code": "PAI-S1", "name": "Pendidikan Agama Islam (PAI)", "degree": "S1" },
+        { "code": "MPI-S1", "name": "Manajemen Pendidikan Islam (MPI)", "degree": "S1" },
+        { "code": "PBA-S1", "name": "Pendidikan Bahasa Arab (PBA)", "degree": "S1" },
+        { "code": "PGMI-S1", "name": "Pendidikan Guru Madrasah Ibtidaiyah (PGMI)", "degree": "S1" },
+        { "code": "BKPI-S1", "name": "Bimbingan dan Konseling Pendidikan Islam (BKPI)", "degree": "S1" },
+        { "code": "TBI-S1", "name": "Tadris Bahasa Inggris (TBI)", "degree": "S1" },
+        { "code": "TBIN-S1", "name": "Tadris Bahasa Indonesia (TBIN)", "degree": "S1" },
+        { "code": "TMAT-S1", "name": "Tadris Matematika", "degree": "S1" },
+        { "code": "PIAUD-S1", "name": "Pendidikan Islam Anak Usia Dini (PIAUD)", "degree": "S1" },
+        { "code": "PPG-PROF", "name": "Pendidikan Profesi Guru (PPG)", "degree": "Profesi" }
+      ]
+    },
+    {
+      "name": "Fakultas Ushuluddin, Adab dan Dakwah (FUAD)",
+      "programs": [
+        { "code": "KPI-S1", "name": "Komunikasi dan Penyiaran Islam (KPI)", "degree": "S1" },
+        { "code": "IAT-S1", "name": "Ilmu Al-Qur'an dan Tafsir (IAT)", "degree": "S1" },
+        { "code": "BPI-S1", "name": "Bimbingan Penyuluhan Islam (BPI)", "degree": "S1" },
+        { "code": "IPII-S1", "name": "Ilmu Perpustakaan dan Informasi Islam (IPII)", "degree": "S1" }
+      ]
+    },
+    {
+      "name": "Fakultas Syariah dan Ekonomi Islam (FSEI)",
+      "programs": [
+        { "code": "HKI-S1", "name": "Hukum Keluarga Islam (Ahwal Syakhshiyyah)", "degree": "S1" },
+        { "code": "HES-S1", "name": "Hukum Ekonomi Syariah (Mu'amalah)", "degree": "S1" },
+        { "code": "HTN-S1", "name": "Hukum Tata Negara (Siyasah Syar'iyyah)", "degree": "S1" },
+        { "code": "FALAK-S1", "name": "Ilmu Falak", "degree": "S1" },
+        { "code": "PS-S1", "name": "Perbankan Syariah", "degree": "S1" },
+        { "code": "ES-S1", "name": "Ekonomi Syariah", "degree": "S1" },
+        { "code": "AKS-S1", "name": "Akuntansi Syariah", "degree": "S1" }
+      ]
+    },
+    {
+      "name": "Pascasarjana – Magister",
+      "programs": [
+        { "code": "PAI-S2", "name": "Pendidikan Agama Islam (Berbasis Teknologi Pendidikan)", "degree": "S2" },
+        { "code": "MPI-S2", "name": "Manajemen Pendidikan Islam (MPI)", "degree": "S2" },
+        { "code": "HKI-S2", "name": "Hukum Keluarga Islam (Ahwal Syakhshiyyah)", "degree": "S2" },
+        { "code": "BKPI-S2", "name": "Bimbingan dan Konseling Pendidikan Islam (BKPI)", "degree": "S2" },
+        { "code": "PBA-S2", "name": "Pendidikan Bahasa Arab (PBA)", "degree": "S2" },
+        { "code": "TBI-S2", "name": "Tadris Bahasa Inggris (TBI)", "degree": "S2" },
+        { "code": "PGMI-S2", "name": "Pendidikan Guru Madrasah Ibtidaiyah (PGMI)", "degree": "S2" },
+        { "code": "ES-S2", "name": "Ekonomi Syariah (ES)", "degree": "S2" }
+      ]
+    },
+    {
+      "name": "Pascasarjana – Doktor",
+      "programs": [
+        { "code": "PAI-S3", "name": "Pendidikan Agama Islam (PAI)", "degree": "S3" },
+        { "code": "MPI-S3", "name": "Manajemen Pendidikan Islam (MPI)", "degree": "S3" }
+      ]
+    }
+  ]
+}

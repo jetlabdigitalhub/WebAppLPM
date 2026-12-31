@@ -36,6 +36,8 @@ For production, run `npm run build` and then `npm start`. The API server serves 
 
 In **Dokumen Saya**, users can check completeness, edit RPS sections A–F and appendices, save changes, download the saved DOCX, or delete an RPS document.
 
+After creating a new RPS draft, users can select **Gunakan Template** in the editor to fill empty sections from the selected course's curriculum description and body of knowledge. The generated CPMK, weekly topics, and assessment plan are editable suggestions; users should verify them and add official CPL mappings where the catalog does not provide any.
+
 ## Verification
 
 - `npm test`

@@ -75,8 +75,9 @@ app.post('/api/rps',(req,res)=>{
   res.status(201).json(db.prepare('SELECT * FROM rps_documents WHERE id=?').get(r.lastInsertRowid));
 });
 app.get('/api/rps/:id',(req,res)=>{
-  const r=db.prepare(`SELECT r.*, c.name course_name,c.code course_code,c.sks,c.semester,c.classification,sp.name study_program_name,sp.degree,cv.version_name FROM rps_documents r JOIN courses c ON c.id=r.course_id JOIN study_programs sp ON sp.id=r.study_program_id JOIN curriculum_versions cv ON cv.id=r.curriculum_version_id WHERE r.id=?`).get(req.params.id);
+  const r=db.prepare(`SELECT r.*, c.name course_name,c.code course_code,c.sks,c.semester,c.classification,c.description,c.body_of_knowledge,sp.name study_program_name,sp.degree,cv.version_name FROM rps_documents r JOIN courses c ON c.id=r.course_id JOIN study_programs sp ON sp.id=r.study_program_id JOIN curriculum_versions cv ON cv.id=r.curriculum_version_id WHERE r.id=?`).get(req.params.id);
   if(!r) return res.status(404).json({error:'RPS tidak ditemukan'});
+  r.cpls=db.prepare(`SELECT c.code,c.formulation FROM cpls c JOIN course_cpl cc ON cc.cpl_id=c.id WHERE cc.course_id=?`).all(r.course_id);
   r.payload=JSON.parse(r.payload||'{}'); r.validation=JSON.parse(r.validation||'{}');
   res.json(r);
 });

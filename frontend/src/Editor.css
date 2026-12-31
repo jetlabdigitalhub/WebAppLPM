@@ -107,7 +107,7 @@
 
 .guide-dialog {
   box-sizing: border-box;
-  width: min(940px, 100%);
+  width: min(1120px, 100%);
   max-height: min(850px, calc(100vh - 40px));
   display: flex;
   flex-direction: column;
@@ -244,6 +244,17 @@
   font-size: 15px;
 }
 
+.editor-card > h2 {
+  margin: -2px 0 18px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid #e1e9e4;
+  color: #173c2e;
+}
+
+.editor-card {
+  border-left: 3px solid #9ac9ac;
+}
+
 .editor-card > .editor-field {
   max-width: 760px;
 }
@@ -285,6 +296,10 @@
   display: flex;
   flex-direction: column;
   gap: 5px;
+  padding: 12px 13px;
+  border-left: 3px solid #9ac9ac;
+  border-radius: 4px 9px 9px 4px;
+  background: #f5f8f6;
   color: #718078;
 }
 
@@ -313,10 +328,23 @@
 }
 
 .editor-table th {
-  background: #f4f6f5;
+  background: #edf5f0;
   text-align: left;
   white-space: nowrap;
   font-weight: 400;
+}
+
+.editor-table tbody tr:hover td {
+  background: #f8fbf9;
+}
+
+.editor-field input:focus,
+.editor-field textarea:focus,
+.editor-table input:focus,
+.editor-table textarea:focus,
+.editor-inline-row textarea:focus {
+  outline: 2px solid rgba(23, 106, 76, .2);
+  border-color: #559677;
 }
 
 .editor-table th:last-child,
@@ -335,6 +363,28 @@
 
 .editor-table td > textarea {
   min-height: 128px;
+}
+
+.grade-conversion-table {
+  width: min(100%, 560px);
+  min-width: 0;
+}
+
+.grade-conversion-table th:not(:last-child),
+.grade-conversion-table td:not(:last-child) {
+  width: 42%;
+}
+
+.grade-conversion-table th:last-child,
+.grade-conversion-table td:last-child {
+  width: 42px;
+}
+
+.editor-table.grade-conversion-table td > input {
+  min-height: 38px;
+  height: 38px;
+  padding: 6px 8px;
+  resize: none;
 }
 
 .editor-field input,

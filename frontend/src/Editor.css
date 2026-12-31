@@ -96,6 +96,7 @@
 .editor-table input,
 .editor-table textarea,
 .editor-inline-row textarea {
+  box-sizing: border-box;
   width: 100%;
   min-width: 80px;
   border: 1px solid #d4ddd8;
@@ -164,11 +165,71 @@
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  min-height: 38px;
+  min-height: 76px;
 }
 
 .editor-table td > textarea {
-  min-height: 64px;
+  min-height: 128px;
+}
+
+.editor-field input,
+.editor-table input {
+  min-height: 76px;
+}
+
+.editor-field textarea,
+.editor-inline-row textarea {
+  min-height: 128px;
+}
+
+.sub-cpmk-table th:nth-child(1),
+.sub-cpmk-table td:nth-child(1) {
+  width: 10%;
+}
+
+.sub-cpmk-table th:nth-child(2),
+.sub-cpmk-table td:nth-child(2) {
+  width: 49%;
+}
+
+.sub-cpmk-table th:nth-child(3),
+.sub-cpmk-table td:nth-child(3) {
+  width: 19%;
+}
+
+.sub-cpmk-table th:nth-child(4),
+.sub-cpmk-table td:nth-child(4) {
+  width: 14%;
+}
+
+.weekly-table th:nth-child(1),
+.weekly-table td:nth-child(1) {
+  width: 48px;
+}
+
+.weekly-table th:nth-child(2),
+.weekly-table td:nth-child(2) {
+  width: 24%;
+}
+
+.weekly-table th:nth-child(3),
+.weekly-table td:nth-child(3) {
+  width: 22%;
+}
+
+.weekly-table th:nth-child(4),
+.weekly-table td:nth-child(4) {
+  width: 24%;
+}
+
+.weekly-table th:nth-child(5),
+.weekly-table td:nth-child(5) {
+  width: 21%;
+}
+
+.weekly-table th:nth-child(6),
+.weekly-table td:nth-child(6) {
+  width: 72px;
 }
 
 .editor-table td > button {

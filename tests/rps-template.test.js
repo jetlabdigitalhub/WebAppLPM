@@ -50,3 +50,22 @@ test('fills blank fields without replacing existing user content', async () => {
   assert.equal(result.cpmk.length, 5);
   assert.equal(result.assessments.length, 6);
 });
+
+test('distinguishes an untouched editor payload from a filled RPS', async () => {
+  const { hasRpsContent } = await import('../frontend/src/rpsTemplate.js');
+  const defaults = {
+    description: '',
+    weekly: [{ week: 1, topic: '', indicator: '' }],
+    gradeConversions: [{ grade: 'A', range: '80+' }],
+  };
+
+  assert.equal(hasRpsContent(structuredClone(defaults), defaults), false);
+  assert.equal(hasRpsContent({
+    ...structuredClone(defaults),
+    weekly: [{ week: 1, topic: 'Pengantar', indicator: '' }],
+  }, defaults), true);
+  assert.equal(hasRpsContent({
+    ...structuredClone(defaults),
+    gradeConversions: [{ grade: 'A', range: '85+' }],
+  }, defaults), true);
+});

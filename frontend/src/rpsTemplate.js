@@ -69,6 +69,26 @@ export function mergeRpsTemplate(payload, template) {
   ));
 }
 
+export function hasRpsContent(payload, defaults) {
+  const areEqual = (value, defaultValue) => {
+    if (Array.isArray(value) || Array.isArray(defaultValue)) {
+      return Array.isArray(value)
+        && Array.isArray(defaultValue)
+        && value.length === defaultValue.length
+        && value.every((item, index) => areEqual(item, defaultValue[index]));
+    }
+    if (value && defaultValue && typeof value === 'object' && typeof defaultValue === 'object') {
+      const keys = new Set([...Object.keys(value), ...Object.keys(defaultValue)]);
+      return [...keys].every(key => areEqual(value[key], defaultValue[key]));
+    }
+    return value === defaultValue;
+  };
+
+  return Object.keys({ ...defaults, ...payload }).some(key => (
+    !areEqual(payload[key] ?? defaults[key], defaults[key])
+  ));
+}
+
 export function createRpsTemplate(course) {
   const courseName = course.course_name || course.name || 'Mata Kuliah';
   const knowledgeArea = course.body_of_knowledge?.trim() || courseName;

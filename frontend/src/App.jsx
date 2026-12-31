@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import axios from 'axios'
-import { BookOpen, LayoutDashboard, FilePlus2, Files, GraduationCap, Database, Bot, Settings, Upload, CheckCircle2, AlertTriangle, Menu, Save, Download, Trash2, ArrowLeft, Plus, X } from 'lucide-react'
-import { createRpsTemplate, mergeRpsTemplate } from './rpsTemplate'
+import { BookOpen, CircleHelp, LayoutDashboard, FilePlus2, Files, GraduationCap, Database, Bot, Settings, Upload, CheckCircle2, AlertTriangle, Menu, Save, Download, Trash2, ArrowLeft, Plus, X } from 'lucide-react'
+import { createRpsTemplate, hasRpsContent } from './rpsTemplate'
 import './App.css'
 import './Editor.css'
 
@@ -71,6 +71,51 @@ function Documents({rps,onEdit,onRpsChange}){
 
 const emptyWeekly=()=>Array.from({length:16},(_,index)=>({week:index+1,topic:'',indicator:'',activity:'',assessment:'',weight:''}));
 const emptyPayload=()=>({cpls:[],cpmk:[],subCpmk:[],description:'',materials:[],islamicValues:'',weekly:emptyWeekly(),assessments:[],learningMethods:'',modality:'',assessmentMethods:'',references:'',prerequisites:'',rubric:[],gradeConversions:[{grade:'A',s1:'≥ 80',s2:'≥ 85',s3:'≥ 85'},{grade:'B',s1:'70–79',s2:'75–84',s3:'75–84'},{grade:'C',s1:'60–69',s2:'65–74',s3:'65–74'},{grade:'D',s1:'50–59',s2:'55–64',s3:'55–64'},{grade:'E',s1:'< 50',s2:'< 55',s3:'< 55'}],integrityStatement:'Penggunaan kecerdasan buatan dalam tugas mahasiswa wajib dijelaskan secara transparan, mematuhi integritas akademik, dan tidak menggantikan proses berpikir serta tanggung jawab akademik mahasiswa.'});
+const RPS_GUIDE=[
+ {title:'Identitas Dokumen',items:[
+  ['Judul dokumen','Nama dokumen RPS yang mudah dikenali, misalnya nama mata kuliah dan tahun akademik.'],
+  ['Program studi, mata kuliah, kode, SKS, semester','Informasi akademik yang diambil dari kurikulum terpilih. Cocokkan dengan kurikulum resmi; data ini tidak diedit pada halaman ini.'],
+ ]},
+ {title:'A. Capaian Pembelajaran',items:[
+  ['CPL — Kode dan Rumusan','Capaian Pembelajaran Lulusan adalah kompetensi yang diharapkan dari lulusan program studi. Gunakan kode dan rumusan resmi dari kurikulum.'],
+  ['CPMK — Kode dan Rumusan','Capaian Pembelajaran Mata Kuliah adalah kemampuan terukur yang harus dikuasai mahasiswa setelah mengikuti mata kuliah. Rumuskan dengan kata kerja yang dapat diamati dan petakan ke CPL terkait.'],
+  ['Bobot CPMK','Proporsi kontribusi CPMK dalam penilaian mata kuliah. Tetapkan secara konsisten dengan rencana asesmen dan pastikan jumlahnya sesuai ketentuan program studi.'],
+  ['Sub-CPMK dan Induk CPMK','Tahapan kemampuan yang lebih spesifik untuk mendukung CPMK. Hubungkan setiap Sub-CPMK ke CPMK yang tepat dan susun berurutan dari kemampuan dasar ke lanjutan.'],
+  ['Bobot Sub-CPMK','Proporsi penilaian untuk tiap Sub-CPMK. Selaraskan dengan asesmen yang mengukur ketercapaiannya.'],
+ ]},
+ {title:'B. Deskripsi Mata Kuliah dan Bahan Kajian',items:[
+  ['Deskripsi mata kuliah','Ringkasan ruang lingkup, tujuan, dan relevansi mata kuliah berdasarkan kurikulum. Hindari klaim yang tidak didukung sumber resmi.'],
+  ['Bahan kajian','Konsep, teori, prinsip, data, atau topik inti yang dipelajari. Pilih pokok bahasan yang mendukung CPMK.'],
+ ]},
+ {title:'C. Nilai Keislaman dan Moderasi Beragama',items:[
+  ['Nilai keislaman dan moderasi beragama','Jelaskan nilai atau perspektif yang relevan dengan bahan kajian, seperti kejujuran, keadilan, tanggung jawab, dan sikap menghargai perbedaan. Integrasikan secara kontekstual, bukan sekadar menambahkan istilah.'],
+ ]},
+ {title:'D. Rencana Pembelajaran Mingguan',items:[
+  ['Capaian / Materi','Tuliskan Sub-CPMK atau kemampuan yang dituju beserta pokok bahasan pada minggu tersebut. Pastikan urutannya mendukung capaian akhir.'],
+  ['Indikator','Bukti spesifik dan dapat diamati bahwa capaian minggu itu telah dikuasai, misalnya kemampuan menjelaskan, membandingkan, atau menghasilkan karya.'],
+  ['Metode & Aktivitas','Cara belajar dan kegiatan nyata dosen serta mahasiswa, misalnya diskusi, telaah sumber, praktik, atau studi kasus.'],
+  ['Penilaian','Teknik dan bukti yang digunakan untuk mengukur capaian minggu tersebut, misalnya kuis, laporan, unjuk kerja, atau umpan balik formatif.'],
+  ['Bobot mingguan','Persentase kontribusi penilaian minggu tersebut. Selaraskan dengan tabel rencana penilaian dan ketentuan program studi.'],
+ ]},
+ {title:'E. Rencana Penilaian',items:[
+  ['Komponen','Bentuk asesmen yang digunakan, misalnya tugas, kuis, presentasi, UTS, atau UAS.'],
+  ['Bobot (%)','Persentase kontribusi setiap komponen terhadap nilai akhir. Pastikan jumlah bobot sesuai ketentuan yang berlaku, umumnya 100%.'],
+  ['Alokasi CPMK','Kode CPMK yang diukur oleh komponen tersebut. Setiap capaian perlu dinilai dengan bukti yang sesuai.'],
+ ]},
+ {title:'F. Karakteristik Pembelajaran dan Rujukan',items:[
+  ['Metode pembelajaran','Pendekatan untuk mencapai CPMK, seperti diskusi, pembelajaran berbasis masalah, praktik, atau telaah sumber. Pilih sesuai karakter materi.'],
+  ['Modalitas','Bentuk penyelenggaraan pembelajaran, misalnya tatap muka, daring, atau bauran, sesuai kebijakan program studi.'],
+  ['Teknik penilaian','Cara mengumpulkan bukti belajar, seperti tes, observasi, penilaian produk, presentasi, atau portofolio.'],
+  ['Referensi','Sumber yang benar-benar digunakan dan relevan. Cantumkan informasi bibliografis yang cukup serta utamakan sumber ilmiah dan mutakhir.'],
+  ['Prasyarat','Mata kuliah atau kemampuan yang perlu dimiliki sebelumnya. Cantumkan hanya prasyarat yang ditetapkan program studi.'],
+ ]},
+ {title:'Lampiran dan ketentuan akademik',items:[
+  ['Rubrik penilaian','Kriteria dan deskripsi mutu untuk tiap tingkat kinerja. Buat perbedaan antarlevel jelas, teramati, dan terkait langsung dengan tugas atau CPMK.'],
+  ['Target, capaian, dan tindak lanjut CPMK','Target adalah standar ketercapaian yang direncanakan; capaian diisi berdasarkan hasil asesmen aktual; tindak lanjut menjelaskan perbaikan berdasarkan kesenjangan yang ditemukan.'],
+  ['Konversi nilai','Rentang nilai untuk setiap jenjang/program. Gunakan aturan penilaian resmi yang berlaku, bukan perkiraan.'],
+  ['Pernyataan integritas akademik','Aturan penggunaan AI, sitasi, dan kejujuran akademik. Sesuaikan dengan kebijakan institusi dan jelaskan batas penggunaan yang diperbolehkan.'],
+ ]},
+];
 const filenameSegment=value=>String(value||'Dokumen').normalize('NFKC').replace(/[<>:"/\\|?*\u0000-\u001f]/g,'-').replace(/\s+/g,'-').replace(/-+/g,'-').replace(/^[.-]+|[.-]+$/g,'')||'Dokumen';
 function TextField({label,value,onChange,multiline=false,rows=3}){return <label className="editor-field">{label}{multiline?<textarea rows={rows} value={value??''} onChange={event=>onChange(event.target.value)}/>:<input value={value??''} onChange={event=>onChange(event.target.value)}/>}</label>}
 function AddRow({label,onClick}){return <button type="button" className="add-row" onClick={onClick}><Plus size={16}/>{label}</button>}
@@ -78,11 +123,17 @@ function RemoveRow({onClick}){return <button type="button" className="remove-row
 function EditableTable({headers,children,className=''}){return <div className="editor-table-wrap"><table className={`editor-table ${className}`}><thead><tr>{headers.map(header=><th key={header}>{header}</th>)}<th aria-label="Aksi"/></tr></thead><tbody>{children}</tbody></table></div>}
 
 function RpsEditor({id,isNew,onBack}){
- const [rpsDocument,setRpsDocument]=useState(null);const [payload,setPayload]=useState(emptyPayload);const [title,setTitle]=useState('');const [loading,setLoading]=useState(true);const [saving,setSaving]=useState(false);const [saved,setSaved]=useState(false);const [error,setError]=useState('');const [templateApplied,setTemplateApplied]=useState(false)
+ const [rpsDocument,setRpsDocument]=useState(null);const [payload,setPayload]=useState(emptyPayload);const [title,setTitle]=useState('');const [loading,setLoading]=useState(true);const [saving,setSaving]=useState(false);const [saved,setSaved]=useState(false);const [error,setError]=useState('');const [templateApplied,setTemplateApplied]=useState(false);const [guideOpen,setGuideOpen]=useState(false)
  const revision=useRef(0);
  useEffect(()=>{let cancelled=false;api.get(`/rps/${id}`).then(response=>{if(cancelled)return;setRpsDocument(response.data);setPayload({...emptyPayload(),...response.data.payload,weekly:response.data.payload?.weekly?.length?response.data.payload.weekly:emptyWeekly()});setTitle(response.data.title||'RPS Baru');setLoading(false)}).catch(e=>{if(!cancelled){setError(e.response?.data?.error||'Dokumen RPS gagal dimuat.');setLoading(false)}});return()=>{cancelled=true}},[id]);
  const markDirty=()=>{revision.current+=1;setSaved(false)};
- const useTemplate=()=>{markDirty();setPayload(current=>mergeRpsTemplate(current,createRpsTemplate(rpsDocument)));if(!title.trim()||title==='RPS Baru')setTitle(`RPS ${rpsDocument.course_name}`);setTemplateApplied(true)};
+ const useTemplate=()=>{
+  if(hasRpsContent(payload,emptyPayload())&&!window.confirm('RPS ini sudah berisi data. Jika dilanjutkan, seluruh isian RPS akan diganti dengan isi template. Lanjutkan?'))return;
+  markDirty();
+  setPayload({...emptyPayload(),...createRpsTemplate(rpsDocument)});
+  if(!title.trim()||title==='RPS Baru')setTitle(`RPS ${rpsDocument.course_name}`);
+  setTemplateApplied(true);
+ };
  const setValue=(key,value)=>{markDirty();setPayload(current=>({...current,[key]:value}))};
  const setItem=(key,index,field,value)=>{markDirty();setPayload(current=>({...current,[key]:current[key].map((item,itemIndex)=>itemIndex===index?{...item,[field]:value}:item)}))};
  const setArrayValue=(key,index,value)=>{markDirty();setPayload(current=>({...current,[key]:current[key].map((item,itemIndex)=>itemIndex===index?value:item)}))};
@@ -95,8 +146,8 @@ function RpsEditor({id,isNew,onBack}){
  const cpls=payload.cpls||[],cpms=payload.cpmk||[],subs=payload.subCpmk||[],weekly=payload.weekly||[],assessments=payload.assessments||[],rubric=payload.rubric||[],gradeConversions=payload.gradeConversions||[];
  return <>
   <div className="editor-actions"><button className={'editor-save '+(saved?'is-saved':'')} onClick={save} disabled={saving}>{saving?<><Save size={17}/>Menyimpan...</>:saved?<><CheckCircle2 size={17}/>Tersimpan</>:<><Save size={17}/>Simpan</>}</button>{saved&&<button className="editor-download" onClick={download}><Download size={17}/>Unduh DOCX</button>}</div>
-  <div className="page-title editor-title"><div><button className="back-button" onClick={onBack}><ArrowLeft size={16}/>Dokumen Saya</button><h1>{isNew?'Buat RPS Baru':'Edit RPS'}</h1><p>{rpsDocument.course_name} · {rpsDocument.course_code||'Kode tidak tercatat'} · {rpsDocument.study_program_name}</p>{isNew&&<button type="button" className="template-button" onClick={useTemplate}><BookOpen size={17}/>Gunakan Template</button>}</div></div>
-  {isNew&&<div className="alert">{templateApplied?'Template diterapkan pada bagian yang kosong. Periksa dan sesuaikan CPMK, bobot, referensi, dan pemetaan CPL sebelum digunakan.':'Template akan menggunakan deskripsi dan bahan kajian pada data kurikulum terpilih. CPMK, topik mingguan, dan penilaian merupakan draf yang perlu ditinjau.'}</div>}
+  <div className="page-title editor-title"><div><button className="back-button" onClick={onBack}><ArrowLeft size={16}/>Dokumen Saya</button><h1>{isNew?'Buat RPS Baru':'Edit RPS'}</h1><p>{rpsDocument.course_name} · {rpsDocument.course_code||'Kode tidak tercatat'} · {rpsDocument.study_program_name}</p><div className="editor-tools"><button type="button" className="template-button" onClick={useTemplate}><BookOpen size={17}/>Gunakan Template</button><button type="button" className="guide-button" onClick={()=>setGuideOpen(true)}><CircleHelp size={17}/>Pedoman</button></div></div></div>
+  <div className="alert">{templateApplied?'Template diterapkan. Tinjau kembali CPMK, bobot, referensi, pemetaan CPL, dan seluruh isian sebelum digunakan.':'Template menggunakan informasi kurikulum yang tersedia dan menghasilkan draf yang perlu ditinjau. Jika RPS sudah berisi data, aplikasi akan meminta konfirmasi sebelum menggantinya.'}</div>
   {templateApplied&&!(rpsDocument.cpls||[]).length&&<div className="alert">Data kurikulum yang tersedia belum memuat pemetaan CPL resmi untuk mata kuliah ini. Tambahkan dan petakan CPL program studi secara manual.</div>}
   {error&&<div className="alert error">{error}</div>}
   <Card className="editor-card"><h2>Identitas Dokumen</h2><TextField label="Judul dokumen" value={title} onChange={value=>{markDirty();setTitle(value)}}/><div className="identity-grid"><span>Program Studi<strong>{rpsDocument.study_program_name}</strong></span><span>Mata Kuliah<strong>{rpsDocument.course_name}</strong></span><span>Kode · SKS · Semester<strong>{rpsDocument.course_code||'—'} · {rpsDocument.sks??'—'} SKS · {rpsDocument.semester??'—'}</strong></span></div></Card>
@@ -113,7 +164,18 @@ function RpsEditor({id,isNew,onBack}){
   <Card className="editor-card"><h2>Lampiran C. Evaluasi Ketercapaian CPMK dan Tindak Lanjut</h2><EditableTable headers={['CPMK','Target','Capaian','Tindak Lanjut']}>{cpms.map((item,index)=><tr key={index}><td>{item.id||`CPMK ${index+1}`}</td><td><textarea aria-label="Target CPMK" value={item.target||''} onChange={e=>setItem('cpmk',index,'target',e.target.value)}/></td><td><textarea aria-label="Capaian CPMK" value={item.achievement||''} onChange={e=>setItem('cpmk',index,'achievement',e.target.value)}/></td><td><textarea aria-label="Tindak lanjut CPMK" value={item.followUp||''} onChange={e=>setItem('cpmk',index,'followUp',e.target.value)}/></td><td/></tr>)}</EditableTable></Card>
   <Card className="editor-card"><h2>Konversi Nilai</h2><EditableTable headers={['Nilai','Rentang S1','Rentang S2','Rentang S3']}>{gradeConversions.map((item,index)=><tr key={index}>{[['grade','Nilai'],['s1','Rentang S1'],['s2','Rentang S2'],['s3','Rentang S3']].map(([field,label])=><td key={field}><input aria-label={label} value={item[field]||''} onChange={e=>setItem('gradeConversions',index,field,e.target.value)}/></td>)}<td><RemoveRow onClick={()=>removeItem('gradeConversions',index)}/></td></tr>)}</EditableTable><AddRow label="Tambah rentang nilai" onClick={()=>addItem('gradeConversions',{grade:'',s1:'',s2:'',s3:''})}/></Card>
   <Card className="editor-card"><h2>Pernyataan Integritas Akademik</h2><TextField label="Pernyataan penggunaan AI dan integritas akademik" multiline rows={3} value={payload.integrityStatement} onChange={value=>setValue('integrityStatement',value)}/></Card>
+  {guideOpen&&<RpsGuideDialog onClose={()=>setGuideOpen(false)}/>}
  </>}
+
+function RpsGuideDialog({onClose}){
+ return <div className="guide-backdrop" onClick={event=>{if(event.target===event.currentTarget)onClose()}}>
+  <section className="guide-dialog" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+   <header className="guide-header"><div><span className="guide-eyebrow">PANDUAN PENGISIAN</span><h2 id="guide-title">Pedoman Penyusunan RPS</h2><p>Definisi singkat dan arahan untuk setiap bagian. Pastikan isi akhir merujuk kurikulum serta kebijakan program studi.</p></div><button type="button" className="guide-close" aria-label="Tutup pedoman" onClick={onClose}><X size={20}/></button></header>
+   <div className="guide-content">{RPS_GUIDE.map((section,index)=><section className="guide-section" key={section.title}><div className="guide-section-heading"><span>{String(index+1).padStart(2,'0')}</span><h3>{section.title}</h3></div><div className="guide-items">{section.items.map(([label,definition])=><article className="guide-item" key={label}><h4>{label}</h4><p>{definition}</p></article>)}</div></section>)}</div>
+   <footer className="guide-footer"><span>Template dan pedoman adalah bantuan penyusunan, bukan pengganti penelaahan akademik.</span><button type="button" className="primary" onClick={onClose}>Mengerti</button></footer>
+  </section>
+ </div>
+}
 
 function Curriculum(){const [file,setFile]=useState(null);const [result,setResult]=useState(null);const upload=async()=>{if(!file)return;const fd=new FormData();fd.append('file',file);const r=await api.post('/curriculum/analyze',fd);setResult(r.data)};return <><div className="page-title"><h1>Database Kurikulum</h1></div><Card><h2>Analisis Workbook Excel</h2><p>Unggah workbook untuk melihat struktur lembar dan pratinjau sel. Data asli tetap menjadi sumber akademik.</p><div className="upload"><Upload/><input type="file" accept=".xlsx,.xls" onChange={e=>setFile(e.target.files[0])}/><button className="primary" onClick={upload} disabled={!file}>Analisis Excel</button></div>{result&&<><div className="alert">{result.sheetCount} lembar ditemukan</div><div className="sheet-list">{result.sheets?.map(s=><details key={s.name}><summary>{s.name} — {s.rows} baris × {s.columns} kolom</summary><div className="preview">{s.preview?.slice(0,8).map((row,i)=><div key={i}>{row.map((v,j)=><span key={j}>{v}</span>)}</div>)}</div></details>)}</div></>}</Card></>}
 

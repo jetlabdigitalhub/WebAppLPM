@@ -66,14 +66,14 @@ async function generateSection(rpsId, section, instruction = '') {
   return { text: result.content.trim(), model: result.model };
 }
 
-async function generateCpmk(rpsId, instruction = '') {
+async function generateCpmk(rpsId, instruction = '', options = {}) {
   const context = loadCourseContext(rpsId);
   if (!context) {
     const error = new Error('RPS tidak ditemukan.');
     error.status = 404;
     throw error;
   }
-  const prompt = cpmkPrompt({ ...context, instruction });
+  const prompt = cpmkPrompt({ ...context, instruction, count: options.count, bloom: options.bloom, focus: options.focus, notes: options.notes });
   const result = await requestChat([
     { role: 'system', content: prompt.system },
     { role: 'user', content: prompt.user },
@@ -113,7 +113,7 @@ async function generateRps(rpsId, instruction = '') {
     error.status = 404;
     throw error;
   }
-  const prompt = sectionPrompt('RPS ringkas', context, `${instruction} Susun JSON dengan description, materials (array), learningMethods, assessmentMethods, cpmk (array), subCpmk (array).`);
+  const prompt = sectionPrompt('RPS lengkap', context, `${instruction} Susun JSON valid untuk struktur RPS manual dengan keys: cpls (array code/formulation), cpmk (array id/text/cpls/weight/bloom/target/achievement/followUp), subCpmk (array id/text/parentId/weight/bloom/week), description, materials (array), islamicValues, weekly (array 16 minggu dengan week/topic/indicator/activity/assessment/weight), assessments (array name/weight/cpmk/technique/form/week), learningMethods, modality, assessmentMethods, references, prerequisites, rubric (array aspect/indicator/weight/excellent/good/adequate/poor/veryPoor), evaluationAnalysis, evaluationFollowUp, lecturerReflection. Gunakan hanya CPL dan CPMK yang tersedia. Jangan mengarang data pencapaian aktual atau nilai mahasiswa.`);
   const result = await requestChat([
     { role: 'system', content: prompt.system },
     { role: 'user', content: prompt.user },

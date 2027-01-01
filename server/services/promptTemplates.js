@@ -8,9 +8,13 @@ function sectionPrompt(section, context, instruction) {
 }
 
 function cpmkPrompt(context) {
+  const count = Number(context.count);
+  const countInstruction = Number.isInteger(count) && count > 0
+    ? `Susun tepat ${count} CPMK.`
+    : 'Susun 3–5 CPMK.';
   return {
     system: SYSTEM,
-    user: `DATA TERSEDIA:\n${JSON.stringify(context, null, 2)}\n\nSusun 3–5 rumusan CPMK yang terukur dan logis untuk mata kuliah ini. Setiap CPMK harus dipetakan hanya ke CPL yang tersedia. Kembalikan JSON valid dengan bentuk {"cpmk":[{"id":"CPMK-1","text":"...","cpls":["CPL-..."],"weight":20}]}.\nGunakan id CPMK-1, CPMK-2, ... dan bobot hanya jika dapat dibagi secara wajar; jika tidak, gunakan 0. Jangan mengarang CPL.`,
+    user: `DATA TERSEDIA:\n${JSON.stringify(context, null, 2)}\n\n${countInstruction} Setiap CPMK harus terukur, logis, sesuai karakter mata kuliah, dan dipetakan hanya ke CPL yang tersedia. Level Bloom, fokus kompetensi, dan catatan tambahan pada data harus dipenuhi jika tersedia. Kembalikan JSON valid dengan bentuk {"cpmk":[{"id":"CPMK-1","text":"...","cpls":["CPL-..."],"weight":0,"bloom":"..."}]}.\nGunakan id CPMK-1, CPMK-2, ... dan bobot hanya jika dapat dibagi secara wajar; jika tidak, gunakan 0. Jangan mengarang CPL.`,
   };
 }
 

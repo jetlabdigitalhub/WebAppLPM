@@ -52,7 +52,12 @@ router.post('/generate-rps', validateRpsId, async (req, res) => {
 
 router.post('/generate-cpmk', validateRpsId, async (req, res) => {
   try {
-    res.json(await generateCpmk(req.rpsId, String(req.body.instruction || '').slice(0, 1000)));
+    res.json(await generateCpmk(req.rpsId, String(req.body.instruction || '').slice(0, 1000), {
+      count: Number(req.body.count),
+      bloom: String(req.body.bloom || ''),
+      focus: String(req.body.focus || ''),
+      notes: String(req.body.notes || ''),
+    }));
   } catch (error) { respondError(res, error); }
 });
 

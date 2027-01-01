@@ -105,6 +105,258 @@
   max-width: 220px;
 }
 
+.ai-stage-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.ai-stage-nav {
+  display: flex;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  scrollbar-width: thin;
+  padding-bottom: 6px;
+}
+
+.ai-stage-nav button {
+  flex: 0 0 230px;
+}
+
+.ai-section-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0 18px;
+}
+
+.ai-section-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #dce5e0;
+  border-radius: 10px;
+  background: #f8faf9;
+}
+
+.ai-section-card > div {
+  display: grid;
+  gap: 4px;
+}
+
+.ai-section-card small {
+  color: #61736b;
+  overflow-wrap: anywhere;
+}
+
+.ai-chat-composer {
+  position: fixed;
+  left: 280px;
+  right: 24px;
+  bottom: 14px;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: 190px 1fr auto;
+  gap: 8px;
+  align-items: end;
+  padding: 12px;
+  border: 1px solid #b8cfc4;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(17, 52, 39, .18);
+}
+
+.ai-wizard-space {
+  height: 180px;
+}
+
+.ai-prompt-dialog {
+  width: min(720px, 100%);
+}
+
+.ai-prompt-dialog .guide-content {
+  padding-top: 8px;
+}
+
+.ai-prompt-dialog .editor-field textarea {
+  min-height: 130px;
+}
+
+.ai-chat-composer.compact {
+  grid-template-columns: 190px auto;
+  align-items: center;
+}
+
+.ai-chat-header {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  grid-column: 1 / -1;
+  color: #176a4c;
+}
+
+.ai-chat-header div {
+  display: grid;
+}
+
+.ai-chat-header small {
+  color: #61736b;
+}
+
+.ai-chat-composer textarea,
+.ai-chat-composer select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px;
+  border: 1px solid #ccd9d3;
+  border-radius: 8px;
+}
+
+.ai-chat-composer textarea {
+  resize: vertical;
+}
+
+.ai-chat-composer button {
+  min-height: 38px;
+}
+
+@media (max-width: 900px) {
+  .ai-chat-composer {
+    left: 12px;
+    right: 12px;
+    grid-template-columns: 1fr;
+  }
+  .ai-chat-composer.compact {
+    grid-template-columns: 1fr auto;
+  }
+  .ai-section-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ai-stage-nav button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid #dce2df;
+  border-radius: 9px;
+  background: #fff;
+  color: #52665d;
+  cursor: pointer;
+}
+
+.ai-stage-nav button.active {
+  border-color: #176a4c;
+  background: #edf7f1;
+  color: #176a4c;
+  font-weight: 700;
+}
+
+.ai-stage-nav button span {
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e2ece6;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.cpl-choice {
+  display: grid;
+  grid-template-columns: 24px 70px 1fr;
+  gap: 8px;
+  align-items: start;
+  padding: 10px;
+  border-bottom: 1px solid #e8eeeb;
+}
+
+.ai-stage-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.ai-component-list,
+.ai-sub-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.ai-component,
+.ai-sub {
+  padding: 14px;
+  border: 1px solid #dce5e0;
+  border-radius: 10px;
+  background: #f8faf9;
+}
+
+.ai-component header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.ai-component label,
+.ai-sub label {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 8px;
+  color: #52665d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ai-component input,
+.ai-component textarea,
+.ai-sub input,
+.ai-sub textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+  border: 1px solid #d4ddd8;
+  border-radius: 7px;
+}
+
+.ai-review-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ai-review-list span {
+  padding: 6px 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ai-review-list .ok {
+  background: #edf8f1;
+  color: #176a4c;
+}
+
+.ai-review-list .missing {
+  background: #fff4f2;
+  color: #b42318;
+}
+
+@media (max-width: 700px) {
+  .ai-stage-nav {
+    grid-template-columns: 1fr;
+  }
+  .cpl-choice {
+    grid-template-columns: 24px 1fr;
+  }
+}
+
 .llm-status-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

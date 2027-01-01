@@ -16,7 +16,7 @@ A lightweight full-stack application for curriculum import, RPS drafting, OBE va
    python -m venv .venv
    .venv\Scripts\python.exe -m pip install openpyxl python-docx xlrd pytest
    ```
-3. Copy `.env.example` to `.env` and configure optional LLM variables.
+3. Copy `.env.example` to `.env`. For Groq, set `LLM_API_KEY` and keep `LLM_PROVIDER=groq`, `LLM_BASE_URL=https://api.groq.com/openai/v1`, and `LLM_MODEL=openai/gpt-oss-20b`.
 4. Start both API and frontend together from the project root: `npm run dev`
 
 Frontend development server: `http://localhost:5173`
@@ -33,6 +33,10 @@ For production, run `npm run build` and then `npm start`. The API server serves 
 - `POST /api/rps`, `PUT /api/rps/:id`, and `DELETE /api/rps/:id` for RPS drafts
 - `POST /api/rps/:id/validate` for OBE validation
 - `POST /api/rps/:id/export` with `{ "type": "draft" }` or `{ "type": "final" }`
+- `POST /api/ai/generate-section` with `{ "rpsId", "section", "instruction" }`
+- `POST /api/ai/generate-cpmk` with `{ "rpsId", "instruction" }`
+- `POST /api/ai/generate-subcpmk` with `{ "rpsId", "parentId", "instruction" }`
+- `POST /api/ai/generate-rps` with `{ "rpsId", "instruction" }`
 
 In **Dokumen Saya**, users can check completeness, edit RPS sections A–F and appendices, save changes, download the saved DOCX, or delete an RPS document.
 

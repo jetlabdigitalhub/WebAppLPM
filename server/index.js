@@ -8,10 +8,14 @@ const crypto = require('crypto');
 const { spawn } = require('child_process');
 const db = require('./database');
 require('./seedCurriculum');
+const aiRoutes = require('./routes/ai');
+const evaluationRoutes = require('./routes/evaluation');
 
 const app = express();
 app.use(cors());
 app.use(express.json({limit:'10mb'}));
+app.use('/api/ai', aiRoutes);
+app.use('/api/evaluation', evaluationRoutes);
 
 const uploadsDir = path.join(__dirname,'..','uploads');
 fs.mkdirSync(uploadsDir,{recursive:true});

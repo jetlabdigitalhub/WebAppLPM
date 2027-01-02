@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import axios from 'axios'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -10,16 +11,32 @@ import './App.css'
 import './Editor.css'
 import './Navigation.css'
 import './Markdown.css'
+import HomePage from './HomePage'
 
 const api=axios.create({baseURL:'/api'})
 
-function App(){
+function DashboardApp(){
  const [page,setPage]=useState('dashboard');const [faculties,setFaculties]=useState([]);const [rps,setRps]=useState([]);const [menu,setMenu]=useState(false);const [sidebarCollapsed,setSidebarCollapsed]=useState(false);const [loadError,setLoadError]=useState('');const [editingRpsId,setEditingRpsId]=useState(null);const [isNewRps,setIsNewRps]=useState(false);const [aiRpsId,setAiRpsId]=useState(null)
  useEffect(()=>{let cancelled=false;Promise.all([api.get('/faculties'),api.get('/rps')]).then(([facultyResponse,rpsResponse])=>{if(!cancelled){setFaculties(facultyResponse.data);setRps(rpsResponse.data);setLoadError('')}}).catch(()=>{if(!cancelled)setLoadError('Data aplikasi gagal dimuat. Pastikan server API berjalan, lalu muat ulang halaman.')});return()=>{cancelled=true}},[page])
  const nav=[['dashboard','Dashboard',LayoutDashboard],['create','Buat RPS Baru',FilePlus2],['documents','Dokumen Saya',Files],['curriculum','Analisis Kurikulum',Database],['programs','ChatLPM',GraduationCap],['llm','Konfigurasi LLM',Bot],['admin','Administrasi',Settings]]
  return <div className={'app '+(sidebarCollapsed?'collapsed':'')}><aside className={menu?'open':''}><div className="brand"><img src="/iain-chrome-192x192.png" alt="Logo IAIN Curup"/><span className="brand-label">RPS OBE IAIN Curup</span></div><nav>{nav.map(([id,label,Icon])=><button key={id} className={page===id?'active':''} onClick={()=>{setPage(id);setMenu(false)}} title={sidebarCollapsed?label:undefined}><Icon size={18}/><span className="nav-label">{label}</span></button>)}</nav><button type="button" className="sidebar-toggle" onClick={()=>setSidebarCollapsed(value=>!value)} aria-label={sidebarCollapsed?'Tampilkan navigasi':'Sembunyikan navigasi'} title={sidebarCollapsed?'Tampilkan navigasi':'Sembunyikan navigasi'}>{sidebarCollapsed?<PanelLeftOpen size={20}/>:<><PanelLeftClose size={20}/><span className="toggle-label">Ciutkan</span></>}</button></aside>
  <main>{page!=='edit'&&<header><button className="menu" onClick={()=>setMenu(!menu)}><Menu/></button><div className="user-header"><strong>[USERNAME]</strong><small>[NIP]</small></div><div className="avatar">A</div></header>}
  <div className={'content '+(page==='edit'?'edit-content':'')}>{loadError&&<div className="alert error">{loadError}</div>}{page==='dashboard'&&<Dashboard rps={rps} setPage={setPage} onEdit={id=>{setEditingRpsId(id);setIsNewRps(false);setPage('edit')}}/>} {page==='create'&&<CreateRps faculties={faculties} onCreated={id=>{setEditingRpsId(id);setIsNewRps(true);setPage('edit')}} onAiCreated={id=>{setAiRpsId(id);setPage('ai')}}/>} {page==='ai'&&aiRpsId&&<AiRpsWizard id={aiRpsId} onDone={id=>{setEditingRpsId(id);setIsNewRps(true);setPage('edit')}}/>} {page==='documents'&&<Documents rps={rps} onEdit={id=>{setEditingRpsId(id);setIsNewRps(false);setPage('edit')}} onRpsChange={setRps}/>} {page==='edit'&&editingRpsId&&<RpsEditor id={editingRpsId} isNew={isNewRps} onBack={()=>{setIsNewRps(false);setPage('documents')}}/>} {page==='curriculum'&&<Curriculum/>}  {page==='llm'&&<LlmConfiguration/>} {page==='programs'&&<ProgramStudio/>} {page==='admin'&&<Placeholder page="admin"/>}</div></main></div>
+}
+
+function ProtectedDashboard(){
+ const access=sessionStorage.getItem('lpm-dashboard-access')
+ return access? <DashboardApp/> : <Navigate to="/" replace/>
+}
+
+function App(){
+ return <BrowserRouter>
+  <Routes>
+   <Route path="/" element={<HomePage/>}/>
+   <Route path="/dashboard" element={<ProtectedDashboard/>}/>
+   <Route path="*" element={<Navigate to="/" replace/>}/>
+  </Routes>
+ </BrowserRouter>
 }
 
 function Card({children,className=''}){return <section className={'card '+className}>{children}</section>}

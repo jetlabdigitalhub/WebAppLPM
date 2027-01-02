@@ -7,6 +7,21 @@
   flex: 1;
 }
 
+.app main > header {
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.app main > header .menu {
+  margin-right: auto;
+}
+
+.app main > header .user-header {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+}
+
 .sidebar-toggle {
   margin-top: auto;
   margin-bottom: 0;

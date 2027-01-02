@@ -78,7 +78,9 @@ export default function HomePage(){
    <div className="home-logo-row" aria-label="Logo IAIN Curup, LPM IAIN Curup, dan Jetlab">
     <img src={iainLogo} alt="IAIN Curup"/>
     <img src={lpmLogo} alt="LPM IAIN Curup"/>
-    <img src={jetlabLogo} alt="Jetlab"/>
+    <a href="https://jetlab.id" target="_blank" rel="noopener noreferrer" aria-label="Buka website Jetlab di tab baru">
+     <img src={jetlabLogo} alt="Jetlab"/>
+    </a>
    </div>
    <div className="home-tagline">
     <span className="home-eyebrow">LEMBAGA PENJAMINAN MUTU</span>

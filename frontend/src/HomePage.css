@@ -4,6 +4,8 @@
 
 .home-logo-row{gap:12px}
 .home-logo-row img{width:54px;height:54px;border-radius:13px}
+.home-logo-row a{display:flex;border-radius:13px}
+.home-logo-row a:focus-visible{outline:2px solid #95d8ba;outline-offset:3px}
 .home-tagline{max-width:650px;margin-top:clamp(115px,22vh,210px)}
 .home-eyebrow{font-size:10px}
 .home-tagline h1{margin:14px 0 18px;font-size:clamp(36px,3.7vw,52px);line-height:1.05}

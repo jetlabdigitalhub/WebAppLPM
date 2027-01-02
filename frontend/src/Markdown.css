@@ -1,0 +1,131 @@
+.chat-bubble.markdown {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.chat-bubble.markdown > :first-child {
+  margin-top: 0;
+}
+
+.chat-bubble.markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.chat-bubble.markdown h1,
+.chat-bubble.markdown h2,
+.chat-bubble.markdown h3,
+.chat-bubble.markdown h4 {
+  line-height: 1.25;
+  margin: 1.1em 0 .45em;
+  color: #12372b;
+}
+
+.chat-bubble.markdown h1 {
+  font-size: 1.55em;
+}
+
+.chat-bubble.markdown h2 {
+  font-size: 1.35em;
+}
+
+.chat-bubble.markdown h3 {
+  font-size: 1.16em;
+}
+
+.chat-bubble.markdown p,
+.chat-bubble.markdown ul,
+.chat-bubble.markdown ol,
+.chat-bubble.markdown blockquote {
+  margin: .65em 0;
+}
+
+.chat-bubble.markdown ul,
+.chat-bubble.markdown ol {
+  padding-left: 1.35em;
+}
+
+.chat-bubble.markdown li {
+  margin: .25em 0;
+}
+
+.chat-bubble.markdown strong {
+  font-weight: 750;
+}
+
+.chat-bubble.markdown blockquote {
+  border-left: 3px solid #91bba6;
+  padding: .25em .8em;
+  color: #53635c;
+  background: #f4f8f6;
+}
+
+.chat-bubble.markdown code {
+  padding: .12em .35em;
+  border-radius: 5px;
+  background: #edf1ef;
+  font-family: Consolas, monospace;
+  font-size: .92em;
+}
+
+.chat-bubble.markdown pre {
+  overflow: auto;
+  padding: 12px;
+  border-radius: 9px;
+  background: #12372b;
+  color: #edf7f1;
+}
+
+.chat-bubble.markdown pre code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.chat-bubble.markdown a {
+  color: #176a4c;
+  text-decoration: underline;
+}
+
+.chat-bubble.markdown hr {
+  border: 0;
+  border-top: 1px solid #d8e2dc;
+  margin: 1em 0;
+}
+
+.markdown-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: .8em 0;
+  border: 1px solid #d9e2dd;
+  border-radius: 9px;
+}
+
+.chat-bubble.markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .92em;
+}
+
+.chat-bubble.markdown th,
+.chat-bubble.markdown td {
+  border-right: 1px solid #d9e2dd;
+  border-bottom: 1px solid #d9e2dd;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.chat-bubble.markdown th {
+  background: #edf7f1;
+  color: #12372b;
+  font-weight: 750;
+}
+
+.chat-bubble.markdown tr:last-child td {
+  border-bottom: 0;
+}
+
+.chat-bubble.markdown th:last-child,
+.chat-bubble.markdown td:last-child {
+  border-right: 0;
+}

@@ -34,6 +34,7 @@ router.post('/test', async (_, res) => {
       model: result.model,
       response: result.content.trim(),
     });
+
   } catch (error) {
     res.status(error.status || 500).json({
       ok: false,
@@ -42,6 +43,24 @@ router.post('/test', async (_, res) => {
       details: error.details,
     });
   }
+});
+
+router.post('/chat', async (req, res) => {
+  const messages = Array.isArray(req.body.messages) ? req.body.messages.slice(-20) : [];
+  const validMessages = messages
+    .filter(message => message && ['user', 'assistant'].includes(message.role) && typeof message.content === 'string')
+    .map(message => ({ role: message.role, content: message.content.slice(0, 4000) }));
+  if (!validMessages.length) return res.status(400).json({ error: 'messages percakapan wajib.' });
+  try {
+    const result = await requestChat([
+      {
+        role: 'system',
+        content: 'Anda adalah asisten akademik untuk pengembangan program studi dan kurikulum perguruan tinggi di Indonesia. Jawab dalam bahasa Indonesia yang jelas, terstruktur, dan praktis. Jika informasi resmi tidak tersedia, nyatakan keterbatasannya dan jangan mengarang.',
+      },
+      ...validMessages,
+    ], { maxTokens: 1600, temperature: 0.3 });
+    res.json({ content: result.content, model: result.model });
+  } catch (error) { respondError(res, error); }
 });
 
 router.post('/generate-rps', validateRpsId, async (req, res) => {
